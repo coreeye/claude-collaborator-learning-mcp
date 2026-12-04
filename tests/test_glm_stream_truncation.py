@@ -25,7 +25,7 @@ class TestStreamCompletion(unittest.TestCase):
             self.client = GLMClient()
 
     def test_default_model_is_glm_5_3(self):
-        self.assertEqual(DEFAULT_MODEL, "glm-5.3")
+        self.assertEqual(DEFAULT_MODEL, "glm-5.4")
 
     def test_budget_default_leaves_room_for_reasoning(self):
         self.assertGreaterEqual(DEFAULT_MAX_TOKENS, 4096)

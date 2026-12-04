@@ -89,7 +89,7 @@ Settings are loaded in this order (later sources override earlier ones):
 |--------|------|---------|-------------|
 | `codebase_path` | string | auto-detected | Path to C# solution root |
 | `glm_api_key` | string | (none) | API key for GLM integration |
-| `glm_model` | string | `glm-5.3` | GLM model to use |
+| `glm_model` | string | `glm-5.4` | GLM model to use |
 | `memory_path` | string | `.codebase-memory` | Path for memory storage |
 
 ### Vector Memory Options
@@ -128,8 +128,8 @@ Settings are loaded in this order (later sources override earlier ones):
 |----------|-------------|
 | `CODEBASE_PATH` | Path to your C# solution |
 | `GLM_API_KEY` | GLM API key |
-| `GLM_MODEL` | GLM model (default: glm-5.3) |
-| `GLM_REASONING_EFFORT` | glm-5.3 reasoning effort: `low`, `high` (default) or `max`. Empty omits the parameter. |
+| `GLM_MODEL` | GLM model (default: glm-5.4) |
+| `GLM_REASONING_EFFORT` | Reasoning effort for glm-5.3 and later: `low`, `high` (default) or `max`. Empty omits the parameter. |
 | `MEMORY_PATH` | Memory storage path |
 | `EMBEDDING_MODEL` | Embedding model for semantic search |
 | `AUTO_GLM_ENRICH` | Enable GLM auto-enrich (true/false) |
@@ -185,10 +185,11 @@ pip install claude-collaborator[glm]
 
 ### Available Models
 
-- `glm-5.3` - Latest flagship (released 2026-08-14, **default**, verified working). Thinking
-  cannot be disabled, so token budgets must cover reasoning plus the answer.
+- `glm-5.4` - Latest flagship (**default**, verified working 2026-12-04 with
+  `reasoning_effort: high`). Token budgets must cover reasoning plus the answer.
+- `glm-5.3` - Previous flagship (released 2026-08-14). Thinking cannot be disabled.
 - `glm-5.3-flash` / `glm-5.3-flashx` - Faster, cheaper 5.3 variants
-- `glm-5.2` - Previous flagship
+- `glm-5.2` - Earlier flagship
 - `glm-5.1` - Earlier flagship with deep thinking
 - `glm-4.6` - Older generation, also available
 - `glm-4-plus` - Enhanced capabilities

@@ -1,8 +1,8 @@
 """
 GLM Client for AI Research Tasks
 Handles communication with the GLM API (z.ai). Model is configurable via
-GLM_MODEL; default glm-5.3. glm-5.3 always thinks (thinking cannot be
-disabled), so max_tokens budgets must cover reasoning plus the answer.
+GLM_MODEL; default glm-5.4. The glm-5.x flagships think before answering,
+so max_tokens budgets must cover reasoning plus the answer.
 """
 
 import concurrent.futures
@@ -19,7 +19,7 @@ load_dotenv()
 
 _STREAM_END = object()
 
-DEFAULT_MODEL = "glm-5.3"
+DEFAULT_MODEL = "glm-5.4"
 
 # glm-5.3 reasons at "max" effort unless told otherwise, which can exhaust a
 # 4k budget on open-ended prompts. "high" fits; override with GLM_REASONING_EFFORT
